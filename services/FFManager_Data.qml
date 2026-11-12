@@ -11,8 +11,9 @@ Singleton{
     property var themes_list:[]//theme list showed
     property var theme_url_list:[] //url of the theme selected if only one, else [] 
     property var selectedUrls: [] //url added by the sortcuts
+    property var selectedUrls_titles: [] //titles of the selected urls
     property var selectedThemes:[] //list of selected themes
-    property var showed_urls:[] //url showed
+    property var showed_urls:[] //{url,title} showed
     property string workspace_destination: "" //workspace selection
     property bool special:true //do we send the window in a special workspace ?
     //process property
@@ -76,18 +77,19 @@ Singleton{
         })
     }
 
-    function addUrl(url){
+    function addUrl(url,title){
         root.selectedUrls=[...selectedUrls,url]
-        root.showed_urls=[...showed_urls,url]
+        root.selectedUrls_titles=[...selectedUrls_titles,title]
+        root.showed_urls=[...showed_urls,{url:url,title:title}]
     }
     function get_theme_urls(theme_name) {
         const requestId = ++root.hoverRequestId
-        runPython(["--list-theme-urls",theme_name],function(result){
+        runPython(["--list-theme-tabs",theme_name],function(result){
             if (requestId !== root.hoverRequestId)
                 return
             root.theme_url_list = [...result]
             if ((selectedThemes.length==1 && selectedThemes.includes(theme_name)||(selectedThemes.length==0))){
-                root.showed_urls=[...result,...selectedUrls]
+                root.showed_urls=[...result,...selectedUrls.map((url, index) => ({ url: url, title: selectedUrls_titles[index] }))]
             }
             else{
             root.showed_urls = [...result]
@@ -115,7 +117,7 @@ Singleton{
             get_theme_urls(root.selectedThemes[0])
         } else {
             root.theme_url_list = []
-            root.showed_urls = [...root.selectedUrls]
+            root.showed_urls = [...root.selectedUrls].map((url, index) => ({ url: url, title: root.selectedUrls_titles[index] }))
         }
     }
     function delete_selected_themes(){

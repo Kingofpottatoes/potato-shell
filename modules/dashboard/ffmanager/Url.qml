@@ -18,7 +18,7 @@ Item{
             anchors.margins:12
             spacing: 10
             Image {
-                source: "https://www.google.com/s2/favicons?domain=" + modelData + "&sz=64"
+                source: "https://www.google.com/s2/favicons?domain=" + modelData.url + "&sz=64"
                 sourceSize: Qt.size(32, 32)
                 Layout.preferredWidth: 24
                 Layout.preferredHeight: 24
@@ -27,7 +27,7 @@ Item{
             StyledText{
                 Layout.fillWidth:true
                 Layout.fillHeight:true
-                text:modelData
+                text:modelData.title || modelData.url
             }
         }
     }

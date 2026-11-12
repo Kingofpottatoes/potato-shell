@@ -51,7 +51,7 @@ Item{
                         title: FFManager_Data.settings.shortcuts[index].title
                         url: FFManager_Data.settings.shortcuts[index].url
                         icon: FFManager_Data.settings.shortcuts[index].icon
-                        onClicked:{FFManager_Data.addUrl(url)}
+                        onClicked:{FFManager_Data.addUrl(url,title)}
                     }
                 }
 
