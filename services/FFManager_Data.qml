@@ -42,7 +42,7 @@ Singleton{
     property string shortcut_icon:""
     property string shortcut_url:""
     //script path
-    readonly property string script_path: "/home/king/Code/Projects/FFmanager/ff_open_window.py"
+    readonly property string script_path: (Quickshell.env("XDG_DATA_HOME") || Quickshell.env("HOME") + "/.local/share") + "/ffmanager/host/ff_open_window.py"
     
     function saveSettings(){
         settingsFile.setText(JSON.stringify(root.settings,null,4))
@@ -63,7 +63,7 @@ Singleton{
         pythonProcess.currentCallback = task.callback
 
          pythonProcess.command = [
-            "python",
+            "python3",
             root.script_path,
             ...task.args
         ]
